@@ -1,0 +1,21 @@
+locale = "zh-cn"
+label = "简体中文"
+weight = 9
+title = "zzndq"
+
+[params]
+  displayName = "简体中文"
+  isoCode = "zh-cn"
+  rtl = false
+  dateFormat = "2006-01-02"
+  description = "zzndq的博客"
+
+[params.author]
+  name = "zzndq"
+  image = "作者头像.jpg"
+  headline = "我不理解，我只接受"
+  links = [
+    { github = "https://github.com/FumonLemon" },
+    { google-scholar = "https://scholar.google.com/citations?user=OJCd3IUAAAAJ" },
+    { orcid = "https://orcid.org/0009-0007-3930-0675" },
+  ]

@@ -1,0 +1,33 @@
+# -- Main Menu --
+# Acceptable parameters are name, pageRef, page, url, title, weight, parent, identifier, pre.
+
+[[main]]
+  name = "ME"
+  pageRef = "me"
+  weight = 10
+
+[[main]]
+  name = "HERE"
+  pageRef = "here"
+  weight = 20
+
+[[main]]
+  name = "SUM"
+  pageRef = "sum"
+  weight = 30
+
+[[main]]
+  name = "OTHERS"
+  weight = 40
+
+# -- Footer Menu --
+
+ [[footer]]
+   name = "标签"
+   pageRef = "tags"
+   weight = 10
+
+ [[footer]]
+   name = "作者"
+   pageRef = "authors"
+   weight = 20
