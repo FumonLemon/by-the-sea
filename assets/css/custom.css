@@ -1,0 +1,29 @@
+:root {
+  --default-font-family: "LXGW WenKai", -apple-system, sans-serif;
+  --default-mono-font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.logo svg {
+  height: 2.5rem;
+  width: auto;
+}
+
+.logo svg path {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.prose {
+  font-size: 1.125rem;
+}
+
+.prose strong {
+  color: #BD5151;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.dark .prose strong {
+  color: #D96666;
+}

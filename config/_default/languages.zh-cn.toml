@@ -9,6 +9,7 @@ title = "zzndq"
   rtl = false
   dateFormat = "2006-01-02"
   description = "zzndq的博客"
+  logo = "zzndq.svg"
 
 [params.author]
   name = "zzndq"
