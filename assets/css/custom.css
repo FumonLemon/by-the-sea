@@ -14,7 +14,29 @@
 }
 
 .prose {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  line-height: 1.85;
+}
+
+.prose a {
+  text-decoration: underline dotted;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+
+.toc a {
+  text-decoration: none;
+}
+
+.toc a.active {
+  text-decoration: underline solid;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(var(--color-primary-600));
+}
+
+.dark .toc a.active {
+  text-decoration-color: rgb(var(--color-primary-400));
 }
 
 .prose strong {
@@ -26,4 +48,34 @@
 
 .dark .prose strong {
   color: #D96666;
+}
+
+.article-content,
+main article.prose,
+main article.prose > section.w-full,
+main > section,
+main > header {
+  max-width: 48rem;
+}
+
+main article.prose,
+main > section,
+main > header {
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  main section:has(.article-content) {
+    justify-content: center;
+  }
+
+  main article:not(:has(.toc)) > section > div {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  main article:has(.article-content):not(:has(.toc)) > header {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
 }
