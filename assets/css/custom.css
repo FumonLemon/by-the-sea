@@ -52,7 +52,6 @@
 
 .article-content,
 main article.prose,
-main article.prose > section.w-full,
 main > section,
 main > header {
   max-width: 48rem;
@@ -64,17 +63,15 @@ main > header {
   margin-inline: auto;
 }
 
+/* 单篇文章：无论有无目录，正文列、页眉、页脚统一 48rem 居中 */
 @media (min-width: 1024px) {
   main section:has(.article-content) {
     justify-content: center;
   }
 
-  main article:not(:has(.toc)) > section > div {
-    max-width: 48rem;
-    margin-inline: auto;
-  }
-
-  main article:has(.article-content):not(:has(.toc)) > header {
+  main article:has(.article-content) > header,
+  main article:has(.article-content) > footer,
+  main article:has(.article-content) > section > div:has(.article-content) {
     max-width: 48rem;
     margin-inline: auto;
   }
@@ -84,13 +81,6 @@ main > header {
 @media (min-width: 1280px) {
   main article:has(.toc) > section {
     position: relative;
-  }
-
-  main article:has(.toc) > section > div:has(.article-content),
-  main article:has(.toc) > header,
-  main article:has(.toc) > footer {
-    max-width: 48rem;
-    margin-inline: auto;
   }
 
   main article:has(.toc) > section > div:has(> .toc) {
@@ -131,13 +121,6 @@ main > header {
   main article:has(.toc) > section {
     flex-direction: column;
     justify-content: center;
-  }
-
-  main article:has(.toc) > section > div:has(.article-content),
-  main article:has(.toc) > header,
-  main article:has(.toc) > footer {
-    max-width: 48rem;
-    margin-inline: auto;
   }
 
   main article:has(.toc) > section > div:has(> .toc) {
