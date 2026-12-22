@@ -79,3 +79,98 @@ main > header {
     margin-inline: auto;
   }
 }
+
+/* 目录悬浮在文章右侧，文章始终居中 */
+@media (min-width: 1280px) {
+  main article:has(.toc) > section {
+    position: relative;
+  }
+
+  main article:has(.toc) > section > div:has(.article-content),
+  main article:has(.toc) > header,
+  main article:has(.toc) > footer {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 13rem;
+    max-width: none;
+    margin-left: calc(24rem + 2rem);
+    padding-left: 0;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) .toc {
+    padding-left: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) #TOCView {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) #TOCView > div {
+    min-width: 0;
+    margin-left: 0;
+    padding-left: 0.75rem;
+    padding-right: 0.25rem;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) .toc ul ul {
+    padding-left: 0.75rem;
+  }
+}
+
+/* 1024–1279px：放不下侧边目录，正文居中，目录折叠在正文上方 */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  main article:has(.toc) > section {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  main article:has(.toc) > section > div:has(.article-content),
+  main article:has(.toc) > header,
+  main article:has(.toc) > footer {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) {
+    order: -1;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-left: 0;
+  }
+
+  main article:has(.toc) > section > div:has(> .toc) .toc {
+    position: static;
+    padding-left: 0;
+  }
+
+  main article:has(.toc) .toc-right {
+    display: none;
+  }
+
+  main article:has(.toc) .toc-inside {
+    display: block;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  main article:has(.toc) .toc-inside > summary {
+    display: block;
+    margin-left: 0;
+    padding-left: 1rem;
+  }
+
+  main article:has(.toc) .toc-inside > div {
+    margin-left: 0;
+    padding-left: 1rem;
+  }
+}
