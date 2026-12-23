@@ -5,9 +5,9 @@
 # Refer to the theme docs for more details about each of these parameters.
 # https://blowfish.page/docs/configuration/#theme-parameters
 
-colorScheme = "ocean"   # 17 套配色任选，换名字即可
-defaultAppearance = "dark" # valid options: light or dark
-autoSwitchAppearance = false
+colorScheme = "congo"   # 17 套配色任选，换名字即可
+defaultAppearance = "light" # 无系统偏好时的回退值
+autoSwitchAppearance = true # 跟随访客系统的明暗设置
 
 enableA11y = false
 enableSearch = true
