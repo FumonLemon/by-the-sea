@@ -1,0 +1,57 @@
+{{- $books := site.Data.books | default slice -}}
+{{- if not $books -}}
+  {{- errorf "bookshelf: data/books.yaml is missing or empty" -}}
+{{- end -}}
+
+<div class="bookshelf not-prose">
+  <ul class="bookshelf-grid">
+    {{- range $i, $book := $books -}}
+      {{- if not $book.title -}}
+        {{- errorf "bookshelf: books[%d] is missing title" $i -}}
+      {{- end -}}
+      {{- if not $book.author -}}
+        {{- errorf "bookshelf: books[%d] is missing author" $i -}}
+      {{- end -}}
+      {{- if not $book.cover -}}
+        {{- errorf "bookshelf: books[%d] is missing cover" $i -}}
+      {{- end -}}
+
+      {{- $href := "" -}}
+      {{- with $book.link -}}
+        {{- if or (hasPrefix . "http://") (hasPrefix . "https://") -}}
+          {{- $href = . -}}
+        {{- else -}}
+          {{- $href = . | relURL -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $coverURL := "" -}}
+      {{- with resources.Get $book.cover -}}
+        {{- $coverURL = (.Resize "360x").RelPermalink -}}
+      {{- end -}}
+      {{- if not $coverURL -}}
+        {{- errorf "bookshelf: books[%d] cover not found: %q" $i $book.cover -}}
+      {{- end -}}
+
+      <li class="book-item">
+        {{- if $href -}}
+          <a class="book book--linked" href="{{ $href }}">
+        {{- else -}}
+          <div class="book">
+        {{- end -}}
+          <div class="book-cover">
+            <img src="{{ $coverURL }}" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="book-meta">
+            <span class="book-title">{{ $book.title }}</span>
+            <span class="book-author">{{ $book.author }}</span>
+          </div>
+        {{- if $href -}}
+          </a>
+        {{- else -}}
+          </div>
+        {{- end -}}
+      </li>
+    {{- end -}}
+  </ul>
+</div>

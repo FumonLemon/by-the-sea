@@ -18,7 +18,14 @@
 
 [[main]]
   name = "OTHERS"
+  identifier = "others"
   weight = 40
+
+[[main]]
+  name = "LIBRARY"
+  pageRef = "library"
+  parent = "others"
+  weight = 10
 
 # -- Footer Menu --
 
