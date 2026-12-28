@@ -9,7 +9,7 @@ showReadingProgress = false
 showBreadcrumbs = false
 showZenMode = false
 showHeadingAnchors = false
-showTableOfContents = false
+showTableOfContents = true
 +++
 
 在浏览网页、阅读文章的时候，人们经常对于内容的创造者产生浓厚的好奇心，想要了解他们的性格、经历、生活状态。我在阅读一本书之前会情不自禁地搜索作者的百科词条。
