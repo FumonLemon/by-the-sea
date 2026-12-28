@@ -245,3 +245,46 @@ main article:has(.bookshelf) > section > div:has(.article-content) {
 .dark .book--linked:hover .book-title {
   color: rgb(var(--color-primary-400));
 }
+
+/* 文章内 Markdown 标题配色（对应 Obsidian Maple 主题） */
+.article-content {
+  --h1-color: #bd5151;
+  --h2-color: #d98526;
+  --h3-color: #55aa18;
+  --h4-color: #0695bc;
+  --h5-color: #8670b2;
+  --h6-color: #159361;
+}
+
+.dark .article-content {
+  --h1-color: #f1a7a7;
+  --h2-color: #f0c0a8;
+  --h3-color: #a4dfae;
+  --h4-color: #8fc7ff;
+  --h5-color: #d4cffc;
+  --h6-color: #a1e8e5;
+}
+
+.article-content h1 {
+  color: var(--h1-color);
+}
+
+.article-content h2 {
+  color: var(--h2-color);
+}
+
+.article-content h3 {
+  color: var(--h3-color);
+}
+
+.article-content h4 {
+  color: var(--h4-color);
+}
+
+.article-content h5 {
+  color: var(--h5-color);
+}
+
+.article-content h6 {
+  color: var(--h6-color);
+}
